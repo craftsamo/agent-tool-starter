@@ -83,45 +83,27 @@ and what each harness needs to know after installing.
 
 ## Tools and skills
 
-Each toolset comes with a skill that tells an agent how to use its tools;
-[`docs/settings.md`](docs/settings.md#skills-and-toolsets) says which skills
-each harness registers.
+Each toolset comes with a skill that tells an agent how to use its tools.
 
 <!-- example -->
 
-### Notes (`notes`)
-
-An example toolset: Markdown notes in the working tree's `notes/` folder,
-shown to make every part of the tool contract visible with no outside program.
-
-| Tool                  | What it does                                                | Class |
-| --------------------- | ----------------------------------------------------------- | ----- |
-| `example_note_read`   | `view` one note, or `list` the notes with their sizes       | read  |
-| `example_note_create` | create `notes/<name>.md`; never overwrites an existing note | add   |
-
-The skill is [`example-notes`](skills/example-notes/SKILL.md), shown as
-`agent-tool-starter:example-notes` in Claude Code and
-`agent-tool-starter:notes` in Hermes. A write names the note's absolute path
-as its target, so an "always" answer covers that note only.
+- **Notes** (`notes`): an example toolset, Markdown notes in the working
+  tree's `notes/` folder.
 
 <!-- /example -->
 
-### Grants (`grants`)
+- **Grants** (`grants`, off by default): delegates bounded writes for jobs
+  where no person can answer.
 
-Off by default. Delegates bounded writes for jobs where no person can answer;
-see [Writes no one is there to approve](docs/permissions.md#writes-no-one-is-there-to-approve).
-
-| Tool                   | What it does                                             | Class          |
-| ---------------------- | -------------------------------------------------------- | -------------- |
-| `example_grant_create` | ask a person to delegate one tool's writes within limits | administrative |
-| `example_grant_read`   | list grants and their use, or read the usage log         | read           |
-| `example_grant_revoke` | remove a grant so no more calls run under it             | overwrite      |
+[`docs/tools.md`](docs/tools.md) lists every tool with what it does and its
+write class.
 
 ## Documentation
 
 | Document                           | What it covers                                                                |
 | ---------------------------------- | ----------------------------------------------------------------------------- |
 | [Install](docs/install.md)         | every harness's install steps and what to know after installing               |
+| [Tools](docs/tools.md)             | every tool, by toolset, with what it does and its write class                 |
 | [Settings](docs/settings.md)       | the settings, their flags and variables, and where each harness reads them    |
 | [Permissions](docs/permissions.md) | which calls each harness asks about, and grants for writes no one can approve |
 | [Development](docs/development.md) | adding a tool, declaring its options, and the repository's layout             |
