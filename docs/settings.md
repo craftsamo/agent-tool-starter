@@ -57,8 +57,9 @@ bounds. Where each harness reads them:
           exclude_tools: []
   ```
 
-  A setting that is `false` there wins over a variable that is `true`. Leave
-  a setting out to let its variable apply.
+  A setting given there wins over its variable, also when it is `false`, an
+  empty list or a blank text (except a blank `language`, which counts as left
+  out). Leave a setting out to let its variable apply.
 
   Without a `language` setting, the approval card follows Hermes's own
   `display.language` (or `HERMES_LANGUAGE`), the language of its approval

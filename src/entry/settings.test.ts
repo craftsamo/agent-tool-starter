@@ -170,6 +170,14 @@ describe("parseSettings", () => {
     })
   })
 
+  test("an empty list given as a flag keeps its variable from applying", () => {
+    const env = { DEMO_TOOLSETS: "gamma", DEMO_TOOLS: "x", DEMO_EXCLUDE_TOOLS: "y" }
+    const settings = parse(["--toolsets=", "--tools=", "--exclude-tools="], env)
+    expect(settings.toolsets).toBeUndefined()
+    expect(settings.tools).toEqual([])
+    expect(settings.exclude_tools).toEqual([])
+  })
+
   test("drops empty list items", () => {
     const settings = parse(["--toolsets", "alpha,,beta,", "--tools", ",a, ,b"])
     expect(settings.toolsets).toEqual(["alpha", "beta"])
