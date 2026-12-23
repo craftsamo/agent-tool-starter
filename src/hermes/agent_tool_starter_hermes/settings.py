@@ -72,7 +72,7 @@ def _option_flag(name: str, declaration: str | dict[str, object], value: Any) ->
     if kind == "boolean":
         if not isinstance(value, bool):
             raise SettingsError(f'setting "{name}" must be true or false')
-        return [flag] if value else []
+        return [flag if value else f"{flag}=false"]
     if kind == "number":
         if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
             raise SettingsError(f'setting "{name}" must be a finite number')
@@ -103,7 +103,8 @@ def settings_flags(ctx: PluginContext) -> list[str]:
     """Read the selection, grant and package settings and return the flags that say the same.
 
     A setting that is absent gives no flag, so the command line's own defaults
-    (and ``AGENT_TOOL_STARTER_*`` variables) apply. A wrong type is refused rather
+    (and ``AGENT_TOOL_STARTER_*`` variables) apply. One that is ``false`` gives a flag
+    that says so, since the variable would apply without it. A wrong type is refused rather
     than ignored, since ignoring ``read_only`` would loosen what the person asked for.
 
     Raises:
@@ -117,11 +118,7 @@ def settings_flags(ctx: PluginContext) -> list[str]:
     elif toolsets is not None and (names := _names("toolsets", toolsets)):
         flags += ["--toolsets", names]
 
-    read_only = ctx.get_config("read_only")
-    if read_only is not None and not isinstance(read_only, bool):
-        raise SettingsError('setting "read_only" must be true or false')
-    if read_only:
-        flags.append("--read-only")
+    flags += option_flags(ctx, {"read_only": "boolean"})
 
     for key, flag in (("tools", "--tools"), ("exclude_tools", "--exclude-tools")):
         value = ctx.get_config(key)

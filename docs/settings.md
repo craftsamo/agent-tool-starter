@@ -57,6 +57,9 @@ bounds. Where each harness reads them:
           exclude_tools: []
   ```
 
+  A setting that is `false` there wins over a variable that is `true`. Leave
+  a setting out to let its variable apply.
+
   Without a `language` setting, the approval card follows Hermes's own
   `display.language` (or `HERMES_LANGUAGE`), the language of its approval
   buttons, and else stays in English. The plugin passes its own environment
