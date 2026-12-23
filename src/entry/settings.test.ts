@@ -195,7 +195,23 @@ describe("parseSettings", () => {
   test("a flag without a value is rejected, naming it", () => {
     expect(failure(() => parse(["--toolsets"])).message).toContain("--toolsets")
     expect(failure(() => parse(["--tools", "--read-only"])).message).toContain("--tools")
-    expect(failure(() => parse(["--read-only=1"])).message).toContain("--read-only")
+  })
+
+  test.each([
+    ["1", true],
+    ["TRUE", true],
+    ["0", false],
+    ["false", false],
+  ])("--read-only=%s is %p, whatever its variable says", (value, expected) => {
+    for (const variable of ["true", "false", "yes"]) {
+      expect(parse([`--read-only=${value}`], { DEMO_READ_ONLY: variable }).read_only).toBe(expected)
+    }
+  })
+
+  test("a --read-only value that is no boolean word is rejected, naming the flag", () => {
+    for (const value of ["yes", ""]) {
+      expect(failure(() => parse([`--read-only=${value}`])).message).toContain(`"${value}" in --read-only`)
+    }
   })
 
   test("a bad confirm mode is rejected, naming it", () => {
